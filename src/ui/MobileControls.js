@@ -43,11 +43,12 @@ export class MobileControls {
     scene.input.on('pointerup', end);
     scene.input.on('pointerupoutside', end);
 
-    // --- on-screen buttons (bottom of the screen)
-    const y = GAME.HEIGHT - 52, D = 72;
+    // --- on-screen buttons: up at the ship's height on the two edges, clear of the phone's bottom bars
+    //     (browser address bar, gesture bar), which used to cover them at the very bottom
+    const D = 72, y = GAME.HEIGHT - 190, R = GAME.WIDTH - 44;
     const label = (x, yy, str, size = 10, color = '#e8f6ff') => scene.add.text(x, yy, str, { fontFamily: FONT, fontSize: size + 'px', color, stroke: '#03081c', strokeThickness: 3 }).setOrigin(0.5).setScrollFactor(0).setDepth(D + 1);
-    const button = (x, tex, icon, iconScale, onDown) => {
-      const b = scene.add.image(x, y, tex).setScrollFactor(0).setDepth(D).setAlpha(0.9).setInteractive({ useHandCursor: true });
+    const button = (x, tex, icon, iconScale, onDown, y) => {
+      const b = scene.add.image(x, y, tex).setScrollFactor(0).setDepth(D).setAlpha(0.78).setInteractive({ useHandCursor: true });
       const ic = icon ? scene.add.image(x, y - 6, icon).setScale(iconScale).setScrollFactor(0).setDepth(D + 1) : null;
       b.on('pointerdown', () => {
         onDown();
@@ -58,21 +59,22 @@ export class MobileControls {
     };
 
     // weapon selector (left)
-    this.weaponBtn = button(84, 'btn_pill', null, 1, () => this.cycleWeapon(1));
+    this.weaponBtn = button(84, 'btn_pill', null, 1, () => this.cycleWeapon(1), y);
     this.weaponIcon = scene.add.image(30, y, 'b_laser').setScrollFactor(0).setDepth(D + 1);
     this.weaponName = label(98, y - 9, '', 10, '#3fe0ff');
     this.weaponHint = label(98, y + 11, '', 9, '#9fb4d8');
 
-    // fire toggle, special, shield (right)
-    this.fireBtn = button(300, 'btn_round', 'b_laser', 1, () => this.toggleAutoFire());
+    // fire toggle, special, shield: a column on the right edge, fire lowest (level with the ship)
+    const y1 = y, y2 = y - 84, y3 = y - 168;
+    this.fireBtn = button(R, 'btn_round', 'b_laser', 1, () => this.toggleAutoFire(), y1);
     this.fireBtn.b.setScale(0.8); this.fireBtn.b.baseScale = 0.8;
-    this.fireLabel = label(300, y + 22, '', 9);
-    this.specialBtn = button(386, 'btn_round', 'p_missile', 0.72, () => { this.pressed.special = true; });
+    this.fireLabel = label(R, y1 + 22, '', 9);
+    this.specialBtn = button(R, 'btn_round', 'p_missile', 0.72, () => { this.pressed.special = true; }, y2);
     this.specialBtn.b.setScale(0.8); this.specialBtn.b.baseScale = 0.8;
-    this.specialLabel = label(386, y + 22, '', 10, '#ff8a1e');
-    this.shieldBtn = button(472, 'btn_round', 'p_shield', 0.72, () => { this.pressed.shield = true; });
+    this.specialLabel = label(R, y2 + 22, '', 10, '#ff8a1e');
+    this.shieldBtn = button(R, 'btn_round', 'p_shield', 0.72, () => { this.pressed.shield = true; }, y3);
     this.shieldBtn.b.setScale(0.8); this.shieldBtn.b.baseScale = 0.8;
-    this.shieldLabel = label(472, y + 22, 'SHIELD', 9, '#3fe0ff');
+    this.shieldLabel = label(R, y3 + 22, 'SHIELD', 9, '#3fe0ff');
 
     // pause (top right, under the currencies)
     const pause = scene.add.image(GAME.WIDTH - 26, 84, 'btn_round').setScale(0.42).setScrollFactor(0).setDepth(D).setInteractive({ useHandCursor: true });
