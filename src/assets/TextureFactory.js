@@ -840,8 +840,8 @@ function drawWeapon(c, w, h, id, t) {
 
 /** Illustrated gun for a weapon at a given upgrade level (the look changes at LV 4, 7 and 10). */
 export function weaponTexture(scene, id, level = 1) {
-  const tier = weaponTier(level), key = `wpn2_${id}_${tier}`;
-  make(scene, key, 200, 200, (c, w, h) => drawWeapon(c, w, h, id, tier));
+  const tier = weaponTier(level), key = `wpn3_${id}_${tier}`;
+  make(scene, key, 200, 200, (c, w, h) => { drawWeapon(c, w, h, id, tier); drawPortrait(scene, c, 100, 104, 27); });   // the owner's portrait badge on every weapon
   return key;
 }
 
