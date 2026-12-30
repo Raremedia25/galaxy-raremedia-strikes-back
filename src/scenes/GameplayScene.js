@@ -1,5 +1,6 @@
 // The battle: episodes 1-4 (waves) and the episode 5 commander fight for one level.
-import { GAME, BALANCE, difficultyFor, rewardScale } from '../gameConfig.js';
+import { GAME, BALANCE, difficultyFor, rewardScale, bigRewardScale, round50, festiveOn } from '../gameConfig.js';
+import { NAMED_LEVELS } from '../data/levels.js';
 import { getLevel } from '../data/levels.js';
 import { getBoss } from '../data/bosses.js';
 import { Save } from '../systems/SaveManager.js';
@@ -23,7 +24,7 @@ import { MobileControls } from '../ui/MobileControls.js';
 import { UI } from '../ui/DomUI.js';
 import { weaponTexture } from '../assets/TextureFactory.js';
 
-const PICKUP_SFX = { coin: 'coin', money: 'money', health: 'heal', shield: 'shieldUp', power: 'power', missile: 'reload', invuln: 'invuln', bullets: 'gunUp', weapon: 'pickup' };
+const PICKUP_SFX = { coin: 'coin', money: 'money', gift: 'money', health: 'heal', shield: 'shieldUp', power: 'power', missile: 'reload', invuln: 'invuln', bullets: 'gunUp', weapon: 'pickup' };
 const CHEAT = new URLSearchParams(location.search).has('cheat');   // dev/testing aid, see README
 
 export class GameplayScene extends Phaser.Scene {
@@ -40,6 +41,8 @@ export class GameplayScene extends Phaser.Scene {
     this.level = getLevel(n);
     this.diff = difficultyFor(n, this.startEp);
     this.rewardMul = rewardScale(n);
+    this.bigMul = bigRewardScale(n, NAMED_LEVELS);        // big episode / commander pay from level 3
+    this.nextGift = festiveOn() ? GAME.GIFTS.festive.firstMs : Infinity;
     this.ended = false; this.frozenUntil = 0; this.resumedAt = 0; this.boss = null; this.contactUntil = 0;
     this.nextCrate = BALANCE.drops.weaponCrateFirstMs;
     this.run = { kills: 0, coins: 0, money: 0, bonus: 0, score: 0, damageTaken: 0, episodes: 0, pickups: 0, time: 0, revived: false };
@@ -117,6 +120,10 @@ export class GameplayScene extends Phaser.Scene {
     this.hud.update(this.player, time);
     this.run.time += delta;
     // the longer the battle lasts, the more weapon crates arrive
+    if (!this.ended && this.player.alive && this.run.time >= this.nextGift) {
+      this.nextGift = this.run.time + GAME.GIFTS.festive.everyMs;
+      this.spawnPickup('gift', 70 + Math.random() * (GAME.WIDTH - 140), -30);
+    }
     if (!this.ended && this.player.alive && this.run.time >= this.nextCrate) {
       this.nextCrate = this.run.time + BALANCE.drops.weaponCrateEveryMs;
       this.spawnPickup('weapon', 70 + Math.random() * (GAME.WIDTH - 140), -30);
@@ -306,6 +313,15 @@ export class GameplayScene extends Phaser.Scene {
     switch (p.kind) {
       case 'coin': { const v = Math.round(D.coinValue * this.rewardMul); Currency.earn({ coins: v }); this.run.coins += v; text = `+${v}`; break; }
       case 'money': { const v = Math.round(D.moneyValue * this.rewardMul); Currency.earn({ money: v }); this.run.money += v; text = `+${v} MONEY`; break; }
+      case 'gift': {                                   // festive bonus: coins and money
+        const F = GAME.GIFTS.festive, coins = F.coins + F.coinsPerLevel * this.levelNum, money = F.money + F.moneyPerLevel * this.levelNum;
+        Currency.earn({ coins, money }); this.run.coins += coins; this.run.money += money; this.run.bonus += coins;
+        const note = this.add.text(GAME.WIDTH / 2, 330, `🎁 ${F.name}\n${F.line}\n+${coins.toLocaleString('en-US')} COINS   +${money} MONEY`, { fontFamily: 'Arial Black, Arial, sans-serif', fontSize: '22px', fontStyle: 'bold', color: '#ffd34d', align: 'center', stroke: '#7a0014', strokeThickness: 6, lineSpacing: 6 }).setOrigin(0.5).setDepth(82).setScrollFactor(0).setScale(0.4).setAlpha(0);
+        this.tweens.add({ targets: note, scale: 1, alpha: 1, duration: 320, ease: 'Back.out' });
+        this.tweens.add({ targets: note, y: 290, alpha: 0, duration: 450, delay: 2100, onComplete: () => note.destroy() });
+        this.fx.ring(pl.x, pl.y, 3.5, 0xffd34d); this.fx.flash(0.2);
+        text = 'GIFT!'; break;
+      }
       case 'health': pl.heal(D.healthValue + pl.stats.maxHealth * 0.1); text = 'HEALTH'; break;
       case 'shield': pl.shield = Math.min(pl.stats.shieldCap, pl.shield + D.shieldValue + pl.stats.shieldCap * 0.15); text = 'SHIELD ENERGY'; break;
       case 'power': pl.powerUntil = now + BALANCE.player.powerUpMs; text = 'WEAPON POWER!'; break;
@@ -371,7 +387,7 @@ export class GameplayScene extends Phaser.Scene {
   onBossDefeated(boss) {
     const R = BALANCE.rewards, m = this.rewardMul, d = Save.data, n = this.levelNum;
     const rewards = {
-      bossCoins: Math.round(R.bossCoins * m), bossMoney: Math.round(R.bossMoney * m),
+      bossCoins: this.bigMul ? round50(R.bigBoss * this.bigMul) : Math.round(R.bossCoins * m), bossMoney: Math.round(R.bossMoney * m),
       levelCoins: Math.round(R.levelComplete * m), levelMoney: Math.round(R.levelMoney * m),
     };
     Currency.earn({ coins: rewards.bossCoins + rewards.levelCoins, money: rewards.bossMoney + rewards.levelMoney });

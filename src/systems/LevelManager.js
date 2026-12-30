@@ -120,7 +120,7 @@ export class LevelManager {
   completeEpisode() {
     const s = this.scene, ep = this.episode;
     this.state = 'done';
-    const coins = Math.round(BALANCE.rewards.episodeComplete * s.rewardMul);
+    const coins = s.bigMul ? Math.ceil(BALANCE.rewards.bigEpisode * s.bigMul / 50) * 50 : Math.round(BALANCE.rewards.episodeComplete * s.rewardMul);
     Currency.earn({ coins });
     s.run.coins += coins; s.run.episodes++; s.run.bonus += coins;
     const prog = Save.data.episodes;

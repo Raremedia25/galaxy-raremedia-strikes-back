@@ -12,6 +12,7 @@ export const PICKUPS = {
   invuln:  { tex: 'p_invuln',  color: 0xffffff },
   bullets: { tex: 'p_bullets', color: 0x3fe0ff },
   weapon:  { tex: 'p_weapon',  color: 0xff4fd8 },
+  gift:    { tex: 'p_gift',    color: 0xffd34d },
 };
 
 export class Collectible extends Phaser.Physics.Arcade.Sprite {

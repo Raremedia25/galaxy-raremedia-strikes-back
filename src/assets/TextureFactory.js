@@ -321,6 +321,16 @@ export function createCoreTextures(scene) {
     c.fillStyle = '#ffe27a'; c.beginPath(); c.moveTo(40, 22); c.lineTo(28, 38); c.lineTo(35, 38); c.lineTo(31, 50); c.lineTo(45, 33); c.lineTo(38, 33); c.closePath(); c.fill();
   });
 
+  // festive gift box: red box, gold ribbon and bow
+  make(scene, 'p_gift', 72, 72, (c) => {
+    glowBall(c, 36, 36, 36, 'rgba(255,211,77,0.65)', 'rgba(255,60,80,0.3)');
+    c.fillStyle = '#e0283c'; c.beginPath(); c.roundRect(16, 28, 40, 30, 5); c.fill();
+    c.fillStyle = '#ff4d5e'; c.beginPath(); c.roundRect(13, 21, 46, 11, 4); c.fill();
+    c.fillStyle = '#ffd34d'; c.fillRect(32, 21, 8, 37); c.fillRect(16, 40, 40, 5);
+    c.strokeStyle = '#ffd34d'; c.lineWidth = 4; c.beginPath(); c.ellipse(28, 16, 8, 5, -0.5, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.ellipse(44, 16, 8, 5, 0.5, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(16, 28, 40, 30, 5); c.stroke();
+  });
+
   // HUD buttons
   make(scene, 'btn_round', 96, 96, (c) => {
     c.fillStyle = 'rgba(8,16,40,0.6)'; c.beginPath(); c.arc(48, 48, 42, 0, Math.PI * 2); c.fill();
