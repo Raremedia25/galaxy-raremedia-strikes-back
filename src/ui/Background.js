@@ -1,7 +1,7 @@
 // Scrolling galaxy: gradient sky, nebula, parallax stars, a planet and drifting asteroids.
 import { GAME } from '../gameConfig.js';
 import { Save } from '../systems/SaveManager.js';
-import { createThemeTextures } from '../assets/TextureFactory.js';
+import { createThemeTextures, ownerBadge } from '../assets/TextureFactory.js';
 import { Scenery } from './Scenery.js';
 
 const W = GAME.WIDTH, H = GAME.HEIGHT;
@@ -31,6 +31,9 @@ export class Background {
     const mark = { fontFamily: 'Arial Black, Arial, sans-serif', color: '#cfe6ff', align: 'center' };
     fixed(scene.add.text(W / 2, H * 0.6, GAME.CONTACT.phone, { ...mark, fontSize: '34px' }).setOrigin(0.5).setAlpha(0.2), -75);
     fixed(scene.add.text(W / 2, H * 0.6 + 34, GAME.CONTACT.email, { ...mark, fontSize: '19px' }).setOrigin(0.5).setAlpha(0.2), -75);
+    // the owner's portrait above the contact, also part of the background
+    const badge = ownerBadge(scene);
+    if (badge) fixed(scene.add.image(W / 2, H * 0.6 - 108, badge).setDisplaySize(150, 150).setAlpha(0.34), -75);
   }
 
   resetRock(r, anywhere) {

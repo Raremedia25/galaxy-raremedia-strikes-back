@@ -572,6 +572,13 @@ export function faceBadge(scene) {
   return key;
 }
 
+/** The game owner's portrait as a round badge (background watermark). null if the photo is missing. */
+export function ownerBadge(scene) {
+  if (!scene.textures.exists('commander_face')) return null;
+  make(scene, 'owner_badge', 200, 200, (c) => drawPortrait(scene, c, 100, 100, 84));
+  return 'owner_badge';
+}
+
 export function bossTexture(scene, boss) {
   const key = 'boss4_' + boss.id;
   make(scene, key, 380, 270, (c, w, h) => { drawMonster(c, w, h, boss); drawPortrait(scene, c, w / 2, 128, 50); });
