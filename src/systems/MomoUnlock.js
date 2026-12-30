@@ -45,16 +45,32 @@ export async function approvalStatus() {
   return Object.fromEntries((d.requests || []).map((r) => [r.weapon, r.status]));
 }
 
-let visitSent = false;
-/** Tell the owner's dashboard that this player opened the game (once per opening; silent when offline). */
-export function trackVisit() {
-  if (visitSent || !/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
-  if (localStorage.getItem('gaafAdminPlay') === '1') return;             // the owner's own games are not counted
-  visitSent = true;
+let visitSent = false, clock = null;
+const canTrack = () => /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) && localStorage.getItem('gaafAdminPlay') !== '1';   // the owner's own games are not counted
+/** Send this player's report to the owner's dashboard. ping = an update while playing (not a new visit). */
+function report(ping) {
+  if (!canTrack()) return;
   const d = Save.data, s = d.stats;
   fetch(API + '/api/track', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true,
-    body: JSON.stringify({ pid: playerId(), name: d.profile.name, app: IS_APP ? 1 : 0, level: d.unlockedLevel, kills: s.kills, bosses: s.bosses, runs: s.runs, deaths: s.deaths,
+    body: JSON.stringify({ pid: playerId(), ping: ping ? 1 : 0, name: d.profile.name, app: IS_APP ? 1 : 0, level: d.unlockedLevel, kills: s.kills, bosses: s.bosses, runs: s.runs, deaths: s.deaths,
+      timeSec: Math.round(s.playSec || 0), passed: Object.keys(d.episodes).filter((l) => d.episodes[l] >= 5).map(Number).sort((x, y) => x - y).slice(0, 60),
       coins: d.coins, money: d.money, equipped: d.weapons.equipped, weapons: Object.entries(d.weapons.owned).map(([id, lv]) => id + ' ' + lv) }) }).catch(() => {});
+}
+/** Tell the owner's dashboard that this player opened the game (once per opening; silent when offline). */
+export function trackVisit() {
+  if (!clock) {
+    // time spent in the game: counted every 15 seconds while the game is on screen, sent to the dashboard every 2 minutes
+    let ticks = 0;
+    clock = setInterval(() => {
+      if (document.hidden) return;
+      Save.data.stats.playSec = (Save.data.stats.playSec || 0) + 15;
+      if (++ticks % 8 === 0) { Save.save(); if (visitSent) report(true); }
+    }, 15000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && visitSent) { Save.save(true); report(true); } });
+  }
+  if (visitSent || !Save.data.profile.named) return;      // wait until the player has typed a name
+  visitSent = true;
+  report(false);
 }
 /** True inside the Android app (it opens the game with ?app=1). */
 export const IS_APP = new URLSearchParams(location.search).has('app');

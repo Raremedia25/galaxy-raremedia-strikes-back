@@ -18,7 +18,7 @@ const defaults = () => ({
   ships: { owned: ['falcon'], selected: 'falcon' },
   stats: {
     kills: 0, eliteKills: 0, miniBosses: 0, bosses: 0, episodes: 0, levels: 0,
-    coinsEarned: 0, moneyEarned: 0, pickups: 0, specials: 0, flawlessLevels: 0, deaths: 0, runs: 0,
+    coinsEarned: 0, moneyEarned: 0, pickups: 0, specials: 0, flawlessLevels: 0, deaths: 0, runs: 0, playSec: 0,
   },
   missions: { claimed: [] },
   daily: { date: '', progress: {}, claimed: [] },

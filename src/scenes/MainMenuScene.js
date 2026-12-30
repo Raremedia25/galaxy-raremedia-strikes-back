@@ -40,6 +40,13 @@ export class MainMenuScene extends MenuScene {
         pick.click();
       },
       pilotReset: () => { Pilot.reset(this); this.refresh(); },
+      nameDraft: (value) => { this.nameDraft = value; },
+      nameDone: () => {                                 // first screen: the player's name
+        const name = String(this.nameDraft || '').replace(/[^\w \-]/g, '').trim().slice(0, 12).toUpperCase();
+        if (name.length < 2) { Audio.sfx('deny'); UI.toast({ title: 'YOUR NAME', text: 'Type your name first (at least 2 letters)' }); return; }
+        Save.data.profile.name = name; Save.data.profile.named = true; Save.save(true);
+        Audio.sfx('purchase'); trackVisit(); this.refresh();
+      },
       rename: (value) => {
         Save.data.profile.name = value.replace(/[^\w \-]/g, '').slice(0, 12).toUpperCase() || 'PILOT';
         Save.save();
@@ -71,6 +78,16 @@ export class MainMenuScene extends MenuScene {
 
   render() {
     const d = Save.data, cont = LevelManager.continuePoint();
+    if (!d.profile.named) return `<div class="screen menu-screen">
+      <div class="title"><span>GALAXY</span><b>RAREMEDIA</b><span>STRIKES BACK</span></div>
+      <div class="card name-gate">
+        <h2>WELCOME, PILOT!</h2>
+        <p class="muted">Type your name to start playing.</p>
+        <input class="name big" data-input="nameDraft" maxlength="12" placeholder="YOUR NAME" value="${esc(this.nameDraft || (d.profile.name !== 'PILOT' ? d.profile.name : ''))}" aria-label="Your name" autocomplete="off">
+        <button class="btn big primary" data-act="nameDone">▶ ENTER THE GAME</button>
+      </div>
+      <div class="foot muted"><b>${GAME.CONTACT.phone}</b> · ${GAME.CONTACT.email}</div>
+    </div>`;
     const ship = SHIP_BY_ID[d.ships.selected];
     const hasProgress = d.stats.runs > 0;
     const claim = Missions.claimableCount();

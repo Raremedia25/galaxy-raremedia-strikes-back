@@ -220,3 +220,6 @@ kbd { font: 700 12px Consolas, monospace; background: rgba(63, 224, 255, 0.12); 
 .pilot-ico { width:38px; height:38px; border-radius:50%; }
 .btn.mini { padding:6px 10px; font-size:11px; min-height:0; width:auto; }
 .btn.mini.ghost { opacity:0.75; }
+.name-gate { text-align:center; padding:22px 16px; margin-top:26px; }
+.name-gate h2 { margin:0 0 6px; color:#ffc233; letter-spacing:.08em; }
+.name-gate input.name.big { display:block; width:100%; font-size:24px; text-align:center; padding:14px; margin:16px 0; border:2px solid #3fe0ff; border-radius:12px; background:#06102a; color:#fff; }
