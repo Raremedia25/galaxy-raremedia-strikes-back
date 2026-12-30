@@ -66,6 +66,7 @@ export class MainMenuScene extends MenuScene {
     const item = (act, arg, label, badge = '') =>
       `<button class="btn menu" data-act="${act}" data-arg="${arg}">${label}${badge}</button>`;
     return `<div class="screen menu-screen">
+      ${IS_APP ? '' : `<a class="btn menu getapp" href="${ON_NETLIFY ? '/api/download' : 'Galaxy-RAREMEDIA.apk'}" download>📱 DOWNLOAD ANDROID APP</a>`}
       <div class="title"><span>GALAXY</span><b>RAREMEDIA</b><span>STRIKES BACK</span></div>
       <div class="card profile">
         <img class="ship-ico float" src="${textureUrl(this, 'ship_' + ship.id)}" alt="">
@@ -91,7 +92,6 @@ export class MainMenuScene extends MenuScene {
           ${item('open', 'Settings', 'SETTINGS')}
         </div>
         ${item('open', 'HowToPlay', 'HOW TO PLAY')}
-        ${IS_APP ? '' : `<a class="btn menu getapp" href="${ON_NETLIFY ? '/api/download' : 'Galaxy-RAREMEDIA.apk'}" download>📱 DOWNLOAD ANDROID APP</a>`}
       </div>
       <div class="foot muted">Progress saves automatically on this device<br><b>${GAME.CONTACT.phone}</b> · ${GAME.CONTACT.email}</div>
     </div>`;

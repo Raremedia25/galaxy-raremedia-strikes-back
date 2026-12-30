@@ -215,4 +215,4 @@ kbd { font: 700 12px Consolas, monospace; background: rgba(63, 224, 255, 0.12); 
 .momo-alt summary { cursor: pointer; margin-bottom: 6px; }
 .momo-alt .momo-input { width: 150px; font-size: 20px; margin: 6px 6px 6px 0; }
 .momo-alt a.btn { text-decoration: none; display: inline-block; }
-.btn.getapp { display:block; text-align:center; text-decoration:none; border-color:#3ddc84; color:#b9ffd6; }
+.btn.getapp { display:block; text-align:center; text-decoration:none; border-color:#3ddc84; color:#b9ffd6; position:sticky; top:0; z-index:5; margin-bottom:8px; background:#0c2a1c; }
