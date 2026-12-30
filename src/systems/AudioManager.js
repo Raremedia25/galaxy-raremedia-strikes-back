@@ -13,6 +13,7 @@ const Em = [52, 55, 59], B = [47, 51, 54], Dm = [50, 53, 57], E = [52, 56, 59], 
 
 // One chord per bar, 16 steps per bar. bass: 1 = root, 2 = octave up. arp: 1 = play.
 // mel: one row of 16 steps per bar (MIDI notes, 0 = rest). drums: 0 none … 3 heavy.
+const Gm = [55, 58, 62], A = [57, 61, 64];
 const D = [62, 66, 69], Bb = [58, 62, 65], Cm = [60, 63, 67], Ab = [56, 60, 63], Eb = [51, 55, 58];
 const TRACKS = {
   menu: {
@@ -88,6 +89,69 @@ const TRACKS = {
       [76, _, 75, 76, _, _, 79, _, 83, _, 82, 83, _, _, 79, _],
       [72, _, 76, _, 79, _, 84, _, 83, _, 79, _, 76, _, 72, _],
       [71, _, 75, _, 78, _, 83, _, 82, _, 78, _, 75, _, 71, _],
+    ],
+  },
+  // --- second set of episode music (even levels use this set, odd levels the first one)
+  ep1b: {      // bright hero anthem in C
+    bpm: 128, drums: 2, lead: 'square', leadVol: 0.065, arpType: 'triangle', arpVol: 0.045, pad: 0.026,
+    chords: [C, G, Am, F],
+    bass: [1, _, _, 1, _, _, 1, _, 1, _, _, 1, _, 2, _, _],
+    arp:  [1, _, 1, 1, _, 1, _, 1, 1, _, 1, 1, _, 1, _, 1],
+    mel: [
+      [76, _, _, _, 79, _, 76, _, 72, _, _, _, 74, _, 76, _],
+      [74, _, _, _, 79, _, 74, _, 71, _, _, _, 72, _, 74, _],
+      [72, _, _, _, 76, _, 81, _, _, _, 79, _, 76, _, 72, _],
+      [77, _, _, _, 76, _, 72, _, 74, _, _, _, _, _, 79, _],
+    ],
+  },
+  ep2b: {      // funky space groove in G minor
+    bpm: 116, drums: 2, lead: 'triangle', leadVol: 0.1, arpType: 'square', arpVol: 0.026, pad: 0.03,
+    chords: [Gm, Eb, Bb, F],
+    kick: [1, _, _, _, _, _, 1, _, _, 1, _, _, _, _, 1, _],
+    bass: [1, _, _, 2, _, _, 1, _, _, 1, _, 2, _, _, 1, _],
+    arp:  [_, _, 1, _, 1, _, _, 1, _, _, 1, _, 1, _, _, 1],
+    mel: [
+      [79, _, _, 77, _, 74, _, _, 79, _, _, 82, _, _, 79, _],
+      [79, _, _, 77, _, 75, _, _, 82, _, _, 79, _, _, 75, _],
+      [77, _, _, 74, _, 70, _, _, 77, _, _, 82, _, _, 86, _],
+      [84, _, _, 81, _, 77, _, _, 81, _, 84, _, 81, _, 77, _],
+    ],
+  },
+  ep3b: {      // racing run down the Andalusian steps
+    bpm: 146, drums: 3, lead: 'square', leadVol: 0.055, arpType: 'triangle', arpVol: 0.04, pad: 0.022,
+    chords: [Am, G, F, E],
+    bass: [1, _, 1, 1, _, 1, 2, _, 1, _, 1, 1, _, 1, 2, 1],
+    arp:  [_, 1, _, _, _, 1, _, 1, _, 1, _, _, _, 1, _, 1],
+    mel: [
+      [81, _, 84, _, 81, _, 76, _, 81, _, 84, _, 88, _, 84, _],
+      [79, _, 83, _, 79, _, 74, _, 79, _, 83, _, 86, _, 83, _],
+      [77, _, 81, _, 77, _, 72, _, 77, _, 81, _, 84, _, 81, _],
+      [76, _, 80, _, 83, _, 80, _, 88, _, _, _, 86, _, 83, _],
+    ],
+  },
+  ep4b: {      // storm before the commander, D minor
+    bpm: 154, drums: 3, lead: 'sawtooth', leadVol: 0.05, arpType: 'square', arpVol: 0.026, pad: 0.026,
+    chords: [Dm, C, Bb, A],
+    kick: [1, _, _, 1, _, _, 1, _, 1, _, _, 1, _, _, 1, _],
+    bass: [1, _, 2, 1, _, 2, 1, _, 1, _, 2, 1, _, 2, 1, 1],
+    arp:  [1, _, _, 1, _, 1, _, _, 1, _, _, 1, _, 1, _, 1],
+    mel: [
+      [74, _, _, 77, _, _, 81, _, _, 86, _, _, 84, _, 81, _],
+      [72, _, _, 76, _, _, 79, _, _, 84, _, _, 88, _, 84, _],
+      [70, _, _, 74, _, _, 77, _, _, 82, _, _, 86, _, 82, _],
+      [69, _, _, 73, _, _, 76, _, _, 81, _, _, 85, _, 88, _],
+    ],
+  },
+  bossb: {     // second commander theme: low and threatening
+    bpm: 160, drums: 3, lead: 'sawtooth', leadVol: 0.07, arpType: 'square', arpVol: 0.024, pad: 0.022,
+    chords: [Am, Am, F, E],
+    bass: [1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 2, 1, 2],
+    arp:  [_, _, 1, _, _, 1, _, _, _, _, 1, _, _, 1, _, 1],
+    mel: [
+      [69, _, 68, 69, _, _, 72, _, 69, _, 68, 69, _, _, 64, _],
+      [69, _, 68, 69, _, _, 72, _, 76, _, 75, 76, _, _, 72, _],
+      [77, _, 76, _, 72, _, 69, _, 65, _, 69, _, 72, _, 77, _],
+      [76, _, 80, _, 83, _, 88, _, 86, _, 83, _, 80, _, 76, _],
     ],
   },
   victory: {
@@ -288,15 +352,28 @@ class AudioManagerClass {
 
   // ------------------------------------------------------------ music
   /** key = semitones to shift the whole track (each level plays in its own key). */
-  playMusic(name, key = 0) {
-    this.wanted = name; this.wantedKey = key;
+  playMusic(name, key = 0, style = null) {
+    this.wanted = name; this.wantedKey = key; this.wantedStyle = style;
     if (!this.ctx || this.ctx.state !== 'running') return;
-    if (this.track === name && this.key === key && this.timer) return;
-    this.key = key;
+    if (this.track === name && this.key === key && (this.style ? this.style.id : 0) === (style ? style.id : 0) && this.timer) return;
+    this.key = key; this.style = style;
     this.stopMusic(false);
     this.track = name; this.step = 0; this.nextTime = this.ctx.currentTime + 0.08;
-    this.delay.delayTime.value = (60 / TRACKS[name].bpm / 4) * 3;   // dotted-eighth echo
+    this.delay.delayTime.value = (60 / (TRACKS[name].bpm * (style ? style.bpmMul : 1)) / 4) * 3;   // dotted-eighth echo
     this.timer = setInterval(() => this.schedule(), 50);
+  }
+
+  /**
+   * Music of one episode. Every episode of every level sounds different from the others:
+   * the episode picks the tune (two sets of 5 tunes, odd / even levels), and the level
+   * changes the key, the speed, the lead instrument and the arpeggio pattern.
+   */
+  episodeMusic(level, episode) {
+    const set = level % 2 === 0 ? ['ep1b', 'ep2b', 'ep3b', 'ep4b', 'bossb'] : ['game', 'ep2', 'ep3', 'ep4', 'boss'];
+    const pair = Math.floor((level - 1) / 2);            // levels 1-2, 3-4, 5-6 … share a colour, not a tune
+    const key = [0, 2, -2, 3, -3, 5, -5, 1, -1, 4, -4, -6][pair % 12];
+    const style = { id: level, bpmMul: [1, 1.05, 0.96, 1.08][pair % 4], lead: [null, 'triangle', 'sawtooth', 'square', 'sine'][pair % 5], arpShift: (pair * 3) % 8 };
+    this.playMusic(set[Math.min(5, Math.max(1, episode)) - 1], key, pair ? style : null);
   }
 
   stopMusic(forget = true) {
@@ -305,13 +382,13 @@ class AudioManagerClass {
   }
 
   pauseMusic() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
-  resumeMusic() { if (this.wanted) { this.track = null; this.playMusic(this.wanted, this.wantedKey || 0); } }
+  resumeMusic() { if (this.wanted) { this.track = null; this.playMusic(this.wanted, this.wantedKey || 0, this.wantedStyle || null); } }
 
   schedule() {
     const c = this.ctx, tr = TRACKS[this.track];
     if (!tr || c.state !== 'running') return;
     if (this.nextTime < c.currentTime - 0.3) this.nextTime = c.currentTime + 0.05; // tab was asleep
-    const stepLen = 60 / tr.bpm / 4;
+    const stepLen = 60 / (tr.bpm * (this.style ? this.style.bpmMul : 1)) / 4;
     while (this.nextTime < c.currentTime + 0.2) {
       this.playStep(tr, this.step, this.nextTime - c.currentTime, stepLen);
       this.nextTime += stepLen; this.step++;
@@ -321,7 +398,8 @@ class AudioManagerClass {
   playStep(tr, step, when, stepLen) {
     const M = this.musicBus, E = this.echoIn;
     const i = step % 16, bar = Math.floor(step / 16);
-    const K = this.key || 0;
+    const K = this.key || 0, S = this.style || {};
+    const leadType = S.lead || tr.lead, leadVol = tr.leadVol * ({ sawtooth: 0.8, square: 0.85, triangle: 1.3, sine: 1.4 }[leadType] / { sawtooth: 0.8, square: 0.85, triangle: 1.3, sine: 1.4 }[tr.lead]);
     const chord = tr.chords[bar % tr.chords.length].map((n) => n + K);
     const loop = Math.floor(bar / tr.chords.length);      // how many times the 4 bars have played
     const fill = tr.drums >= 2 && bar % 4 === 3 && i >= 12; // snare roll into the next phrase
@@ -334,16 +412,19 @@ class AudioManagerClass {
       this.tone('triangle', 210, 120, 0.08, 0.16, when, M, 0.002);
     }
     if (tr.drums >= 2 && (i % 2 === 0 || tr.drums >= 3)) this.noise(0.03, i % 4 === 2 ? 0.1 : 0.055, 8000, when, M, 'highpass');
+    if (tr.drums >= 2 && (i === 4 || i === 12)) this.noise(0.09, 0.09, 5200, when + 0.012, M, 'highpass');          // clap on the backbeat
+    if (tr.drums >= 3 && i % 4 === 2 && loop % 2 === 1) this.noise(0.11, 0.05, 6500, when, M, 'highpass');          // open hat on every second pass
+    if (tr.drums >= 2 && bar % 8 === 0 && i === 0 && loop >= 1) this.noise(0.9, 0.07, 9000, when, M, 'highpass');   // crash at the top of a phrase
 
     // pad: one chord per bar
     if (i === 0 && tr.pad) this.pad(chord, stepLen * 16, tr.pad, when);
 
     // bass
     const b = tr.bass[i];
-    if (b) { const f = midi(chord[0] - 24 + (b === 2 ? 12 : 0)); this.tone('sawtooth', f, f, stepLen * 1.5, 0.2, when, M); this.tone('sine', f, f, stepLen * 1.5, 0.2, when, M); }
+    if (b) { const f = midi(chord[0] - 24 + (b === 2 ? 12 : 0)); this.tone('sawtooth', f, f, stepLen * 1.5, 0.17, when, M); this.tone('sine', f, f, stepLen * 1.5, 0.22, when, M); this.tone('sine', f / 2, f / 2, stepLen * 1.3, 0.12, when, M); }
 
     // arpeggio (joins after the first pass so the track builds up)
-    if (tr.arp[i] && (loop >= 1 || tr.introLead)) {
+    if (tr.arp[(i + (S.arpShift || 0)) % 16] && (loop >= 1 || tr.introLead)) {
       const n = chord[(i + bar) % 3] + 12 + (i % 8 >= 4 ? 12 : 0);
       this.tone(tr.arpType, midi(n), midi(n), stepLen * 1.2, tr.arpVol, when, E);
     }
@@ -352,7 +433,12 @@ class AudioManagerClass {
     const m = tr.mel[bar % tr.mel.length][i];
     if (m && (tr.introLead || loop % 4 !== 0)) {
       const n = m + K + (loop % 4 === 3 ? 12 : 0);
-      this.tone(tr.lead, midi(n), midi(n), stepLen * 2.2, tr.leadVol, when, E, 0.012);
+      this.tone(leadType, midi(n), midi(n), stepLen * 2.2, leadVol, when, E, 0.012);
+      this.tone(leadType, midi(n) * 1.005, midi(n) * 1.005, stepLen * 2.2, leadVol * 0.55, when, E, 0.02);          // second, slightly detuned voice = fuller lead
+      if (loop >= 2 && loop % 2 === 0) this.tone('sine', midi(n - 12), midi(n - 12), stepLen * 2.2, leadVol * 0.7, when, M, 0.02);   // octave below on later passes
+    } else if (!m && loop >= 2 && (i === 6 || i === 14) && tr.drums) {
+      const n = chord[(bar + (i === 6 ? 1 : 2)) % 3] + 24;                                    // soft answering note where the lead rests
+      this.tone('sine', midi(n), midi(n), stepLen * 1.6, 0.05, when, E, 0.01);
     }
   }
 }

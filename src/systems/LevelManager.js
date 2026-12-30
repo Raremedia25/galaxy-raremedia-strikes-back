@@ -29,7 +29,7 @@ export class LevelManager {
     const threat = `THREAT x${s.diff.threat.toFixed(2)}`;
     s.hud.setStage(s.level, ep, s.diff.threat);
     Audio.sfx('episodeStart');
-    if (ep < GAME.EPISODES_PER_LEVEL) Audio.playMusic(['game', 'ep2', 'ep3', 'ep4'][(ep - 1) % 4], s.musicKey || 0);   // each episode has its own beat
+    if (ep < GAME.EPISODES_PER_LEVEL) Audio.episodeMusic(this.levelNum, ep);   // each episode has its own beat
     if (ep >= GAME.EPISODES_PER_LEVEL) {
       this.state = 'boss';
       s.fx.banner(`EPISODE ${ep}`, `${EP_TITLES[5]} · ${threat}`, 0xff4d5e);

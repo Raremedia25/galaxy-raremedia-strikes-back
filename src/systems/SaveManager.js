@@ -30,6 +30,7 @@ const defaults = () => ({
 
 // Fill anything missing in `target` from `base` (keeps unknown keys the player already has).
 function merge(base, target) {
+  if (base === null) return target === undefined ? null : target;   // e.g. settings.autoFire: null = "decide by device", else the player's choice
   if (Array.isArray(base)) return Array.isArray(target) ? target : base;
   if (base && typeof base === 'object') {
     const out = { ...(target && typeof target === 'object' ? target : {}) };

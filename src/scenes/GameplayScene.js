@@ -73,7 +73,7 @@ export class GameplayScene extends Phaser.Scene {
     d.stats.runs++; d.currentLevel = n; Save.save();
 
     this.musicKey = [0, 2, -2, 3, -3][(n - 1) % 5];          // each level plays its music in a different key
-    Audio.playMusic(['game', 'ep2', 'ep3', 'ep4'][(this.startEp - 1) % 4] || 'game', this.musicKey);
+    Audio.episodeMusic(n, this.startEp);
     Audio.sfx('launch');
     this.cameras.main.fadeIn(350);
     this.fx.banner(`LEVEL ${n}`, this.level.name, 0xffc233, 1100);
@@ -363,7 +363,7 @@ export class GameplayScene extends Phaser.Scene {
     if (this.ended) return;
     const def = getBoss(this.levelNum);
     Audio.sfx('bossWarn');
-    Audio.playMusic('boss', this.musicKey || 0);
+    Audio.episodeMusic(this.levelNum, 5);
     this.fx.banner('⚠ WARNING ⚠', `${def.name} APPROACHING`, 0xff4d5e, 2000);
     this.fx.flash(0.3);
     this.boss = new Boss(this, def);
