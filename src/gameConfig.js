@@ -20,8 +20,8 @@ export const GAME = {
     purchase: { coins: 500, money: 25 },            // thank-you gift each time a weapon or ship is bought
     upgrade: { money: 5 },                          // gift for every weapon upgrade
     upgradeMilestone: { 4: { coins: 500, money: 20 }, 7: { coins: 1500, money: 50 }, 10: { coins: 5000, money: 120 } },   // bigger gift when the weapon gets a new model
-    // gift boxes that fall during play (coins + money), until the end date
-    festive: { name: 'RAREMEDIA', line: 'CHRISTMAS AND NEW YEAR GIFT', coins: 1500, coinsPerLevel: 250, money: 30, moneyPerLevel: 5, firstMs: 9000, everyMs: 24000, until: '2027-01-31' },
+    // gift boxes that fall during play (coins + money). until: '' = no end date; or a day like '2027-12-31'
+    festive: { name: 'RAREMEDIA', line: 'CHRISTMAS AND NEW YEAR GIFT', coins: 1500, coinsPerLevel: 250, money: 30, moneyPerLevel: 5, firstMs: 9000, everyMs: 24000, until: '' },
     level: { coins: 1000, money: 25 },              // first time a level is finished: this x the level number
   },
   CONTACT: { phone: '0781425110', email: 'isaieuwiragiye7@gmail.com' },
@@ -154,5 +154,5 @@ export const bigRewardScale = (level, last) => {
   return Math.pow(top, Math.min(level, last) - from) ** (1 / span) * (1 + 0.05 * Math.max(0, level - last));
 };
 export const round50 = (v) => Math.ceil(v / 50) * 50;
-export const festiveOn = () => Date.now() < Date.parse(GAME.GIFTS.festive.until + 'T23:59:59');
+export const festiveOn = () => !GAME.GIFTS.festive.until || Date.now() < Date.parse(GAME.GIFTS.festive.until + 'T23:59:59');
 export const rewardScale = (level) => 1 + BALANCE.rewards.levelScale * Math.max(0, level - 1);
