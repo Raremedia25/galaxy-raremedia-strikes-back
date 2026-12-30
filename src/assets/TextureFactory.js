@@ -592,6 +592,7 @@ export function bossTexture(scene, boss) {
 const WCOL = { laser: '#3fe0ff', double: '#3fe0ff', triple: '#5aa8ff', plasma: '#5dff9b', heavy: '#b55cff', missile: '#ff4d5e', homing: '#ff8a1e', beam: '#9ff4ff', lightning: '#ffe27a', quantum: '#ff4fd8', ultimate: '#ffc233', inferno: '#ff6a1e', tsunami: '#3fa8ff', swarm: '#ff4fd8', blackhole: '#a070ff', omega: '#fff2a0' };
 export const WEAPON_TYPE = { laser: 'BLASTER PISTOL', double: 'TWIN RIFLE', triple: 'GATLING GUN', plasma: 'PLASMA TANK', heavy: 'SIEGE TANK', missile: 'ROCKET TRUCK', homing: 'GUIDED MISSILE', beam: 'DISH CANNON', lightning: 'TESLA TOWER', quantum: 'QUANTUM DRONE', ultimate: 'MEGA CANNON', inferno: '★ FLAME DRAGON', tsunami: '★ WATER CANNON', swarm: '★ DRONE CARRIER', blackhole: '★ VOID CANNON', omega: '★ STAR FORTRESS' };
 
+export const weaponColor = (id) => parseInt((WCOL[id] || '#3fe0ff').slice(1), 16);
 export const weaponTier = (level) => (level >= 10 ? 3 : level >= 7 ? 2 : level >= 4 ? 1 : 0);
 export const TIER_NAMES = ['MK I', 'MK II', 'MK III', 'MK IV ELITE'];
 
@@ -857,8 +858,8 @@ function drawWeapon(c, w, h, id, t) {
 
 /** Illustrated gun for a weapon at a given upgrade level (the look changes at LV 4, 7 and 10). */
 export function weaponTexture(scene, id, level = 1) {
-  const tier = weaponTier(level), key = `wpn3_${id}_${tier}_${Pilot.ver}`;
-  make(scene, key, 200, 200, (c, w, h) => { drawWeapon(c, w, h, id, tier); drawPortrait(scene, c, 100, 104, 27, Pilot.key(scene)); });   // the pilot's portrait badge on every weapon
+  const tier = weaponTier(level), key = `wpn4_${id}_${tier}`;
+  make(scene, key, 200, 200, (c, w, h) => drawWeapon(c, w, h, id, tier));   // the weapon alone: no photo on it
   return key;
 }
 

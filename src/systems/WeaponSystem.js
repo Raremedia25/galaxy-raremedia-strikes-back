@@ -8,7 +8,8 @@ import { Audio } from './AudioManager.js';
 import { WEAPONS, WEAPON_BY_ID } from '../data/weapons.js';
 import { playerId, unlockCode, approvalStatus } from './MomoUnlock.js';
 import { Rewards } from './RewardSystem.js';
-import { weaponTexture, faceBadge } from '../assets/TextureFactory.js';
+import { weaponTexture, faceBadge, weaponTier, weaponColor } from '../assets/TextureFactory.js';
+const GUN_SIZE = [70, 78, 86, 96];   // the mounted weapon grows with its upgrade model: MK I, II, III, IV
 import { Pilot } from './Pilot.js';
 
 const DEG = Math.PI / 180;
@@ -190,8 +191,14 @@ export const Weapons = {
     let gun = scene.gunSprite;
     if (!gun || !gun.scene) gun = scene.gunSprite = scene.add.image(player.x, player.y, 'px').setDepth(player.depth + 1);
     const look = `${w.id}:${lvl}`;
-    if (gun.look !== look) { gun.look = look; gun.setTexture(weaponTexture(scene, w.id, lvl)); gun.setScale(54 / gun.height).setRotation(-Math.PI / 2); }
-    gun.setVisible(player.alive && player.visible).setAlpha(player.alpha).setPosition(player.x, player.y - 30 + Math.max(0, player.nextShot - time > 0 && player.nextShot - time < 60 ? 3 : 0));
+    if (gun.look !== look) { gun.look = look; gun.setTexture(weaponTexture(scene, w.id, lvl)); gun.setScale(GUN_SIZE[weaponTier(lvl)] / gun.height).setRotation(-Math.PI / 2); }
+    gun.setVisible(player.alive && player.visible).setAlpha(player.alpha).setPosition(player.x, player.y - 36 + Math.max(0, player.nextShot - time > 0 && player.nextShot - time < 60 ? 3 : 0));
+    // power glow behind the mounted weapon, in the weapon's own colour: bigger and brighter with each upgrade model
+    let aura = scene.gunAura;
+    if (!aura || !aura.scene) aura = scene.gunAura = scene.add.image(player.x, player.y, 'flare').setDepth(gun.depth - 1).setBlendMode(Phaser.BlendModes.ADD);
+    const tier = weaponTier(lvl), beat = 0.5 + 0.5 * Math.sin(time / (220 - tier * 30));
+    aura.setTint(weaponColor(w.id)).setVisible(gun.visible).setPosition(gun.x, gun.y)
+      .setScale((1.5 + tier * 0.35) * (0.9 + 0.18 * beat)).setAlpha(player.alpha * (0.5 + tier * 0.1 + 0.2 * beat));
     // the owner's portrait, big and upright, on top of the mounted weapon
     let face = scene.gunFace;
     if (face && face.scene && face.pilotVer !== Pilot.ver) { face.destroy(); face = null; }
