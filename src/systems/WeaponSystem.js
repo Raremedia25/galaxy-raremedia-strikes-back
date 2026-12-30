@@ -194,7 +194,7 @@ export const Weapons = {
     // the owner's portrait, big and upright, on top of the mounted weapon
     let face = scene.gunFace;
     if (!face || !face.scene) { const key = faceBadge(scene); face = scene.gunFace = key ? scene.add.image(player.x, player.y, key).setDepth(gun.depth + 1).setDisplaySize(40, 40) : null; }
-    if (face) face.setVisible(gun.visible).setAlpha(player.alpha).setPosition(gun.x, gun.y + 2);
+    if (face) face.setVisible(gun.visible).setAlpha(player.alpha).setPosition(player.x, player.y + 8);   // on the ship's body, so the weapon above it stays visible
     list.forEach((d, i) => {
       d.setVisible(i < want);
       if (i >= want) return;
