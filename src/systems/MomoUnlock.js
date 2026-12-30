@@ -25,7 +25,7 @@ export function unlockCode(pid, weaponId) {
 // ---- online approval: the player sends "I have paid", the owner approves it on /admin.html
 // The payment service lives on the Netlify site. Copies of the game on other hosts (GitHub Pages) call it there.
 export const ON_NETLIFY = /netlify\.app$/.test(location.hostname) || /^(localhost|127\.)/.test(location.hostname);
-export const API = ON_NETLIFY ? '' : 'https://galaxy-raremedia-strikes-back.netlify.app';
+export const API = ON_NETLIFY ? '' : 'https://galaxy-raremedia.netlify.app';
 async function call(path, options) {
   const r = await fetch(API + path, { cache: 'no-store', ...options });
   const d = await r.json().catch(() => ({}));
