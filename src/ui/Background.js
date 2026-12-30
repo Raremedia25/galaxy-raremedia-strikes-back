@@ -33,7 +33,7 @@ export class Background {
     fixed(scene.add.text(W / 2, H * 0.6 + 34, GAME.CONTACT.email, { ...mark, fontSize: '19px' }).setOrigin(0.5).setAlpha(0.2), -75);
     // the owner's portrait above the contact, also part of the background
     const badge = ownerBadge(scene);
-    if (badge) fixed(scene.add.image(W / 2, H * 0.6 - 108, badge).setDisplaySize(150, 150).setAlpha(0.34), -75);
+    if (badge) fixed(scene.add.image(W / 2, H * 0.6 - 150, badge).setDisplaySize(236, 236).setAlpha(0.58), -75);
   }
 
   resetRock(r, anywhere) {
