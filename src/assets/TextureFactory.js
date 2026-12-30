@@ -562,6 +562,13 @@ function drawPortrait(scene, c, x, y, r) {
   c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, r + 6, 0, Math.PI * 2); c.stroke();
 }
 
+/** The portrait alone as a round badge texture (used big and upright on the weapon mounted on the ship). null if the photo is missing. */
+export function faceBadge(scene) {
+  if (!scene.textures.exists('commander_face')) return null;
+  make(scene, 'face_badge', 112, 112, (c) => drawPortrait(scene, c, 56, 56, 44));
+  return 'face_badge';
+}
+
 export function bossTexture(scene, boss) {
   const key = 'boss4_' + boss.id;
   make(scene, key, 380, 270, (c, w, h) => { drawMonster(c, w, h, boss); drawPortrait(scene, c, w / 2, 128, 50); });

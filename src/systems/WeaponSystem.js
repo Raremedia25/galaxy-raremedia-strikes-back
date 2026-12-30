@@ -8,7 +8,7 @@ import { Audio } from './AudioManager.js';
 import { WEAPONS, WEAPON_BY_ID } from '../data/weapons.js';
 import { playerId, unlockCode, approvalStatus } from './MomoUnlock.js';
 import { Rewards } from './RewardSystem.js';
-import { weaponTexture } from '../assets/TextureFactory.js';
+import { weaponTexture, faceBadge } from '../assets/TextureFactory.js';
 
 const DEG = Math.PI / 180;
 // [x offset, angle in degrees from straight up]
@@ -191,6 +191,10 @@ export const Weapons = {
     const look = `${w.id}:${lvl}`;
     if (gun.look !== look) { gun.look = look; gun.setTexture(weaponTexture(scene, w.id, lvl)); gun.setScale(54 / gun.height).setRotation(-Math.PI / 2); }
     gun.setVisible(player.alive && player.visible).setAlpha(player.alpha).setPosition(player.x, player.y - 30 + Math.max(0, player.nextShot - time > 0 && player.nextShot - time < 60 ? 3 : 0));
+    // the owner's portrait, big and upright, on top of the mounted weapon
+    let face = scene.gunFace;
+    if (!face || !face.scene) { const key = faceBadge(scene); face = scene.gunFace = key ? scene.add.image(player.x, player.y, key).setDepth(gun.depth + 1).setDisplaySize(40, 40) : null; }
+    if (face) face.setVisible(gun.visible).setAlpha(player.alpha).setPosition(gun.x, gun.y + 2);
     list.forEach((d, i) => {
       d.setVisible(i < want);
       if (i >= want) return;
