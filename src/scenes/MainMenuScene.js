@@ -15,6 +15,8 @@ import { textureUrl } from '../assets/TextureFactory.js';
 import { esc } from '../ui/DomUI.js';
 import { MenuScene } from './MenuScene.js';
 import { trackVisit, IS_APP, ON_NETLIFY } from '../systems/MomoUnlock.js';
+import { Pilot } from '../systems/Pilot.js';
+import { faceBadge } from '../assets/TextureFactory.js';
 
 export class MainMenuScene extends MenuScene {
   constructor() {
@@ -29,6 +31,15 @@ export class MainMenuScene extends MenuScene {
         else Audio.sfx('deny');
         this.refresh();
       },
+      pilot: () => {                                   // the player picks their own pilot photo from the phone or computer
+        const pick = document.createElement('input');
+        pick.type = 'file'; pick.accept = 'image/*';
+        pick.onchange = () => Pilot.choose(this, pick.files[0])
+          .then(() => { Audio.sfx('purchase'); UI.toast({ title: 'PILOT PHOTO', text: 'Your photo is now on your ship and weapons' }); if (this.scene.isActive()) this.refresh(); })
+          .catch((e) => { Audio.sfx('deny'); UI.toast({ title: 'PILOT PHOTO', text: e.message }); });
+        pick.click();
+      },
+      pilotReset: () => { Pilot.reset(this); this.refresh(); },
       rename: (value) => {
         Save.data.profile.name = value.replace(/[^\w \-]/g, '').slice(0, 12).toUpperCase() || 'PILOT';
         Save.save();
@@ -73,6 +84,7 @@ export class MainMenuScene extends MenuScene {
         <div class="body">
           <div class="row"><input class="name" data-input="rename" maxlength="12" value="${esc(d.profile.name)}" aria-label="Pilot name">
             <span class="wallet"><span class="c-coin">◉ ${fmt(d.coins)}</span><span class="c-money">◆ ${fmt(d.money)}</span></span></div>
+          <div class="pilot-row">${faceBadge(this) ? `<img class="pilot-ico" src="${textureUrl(this, faceBadge(this))}" alt="">` : ''}<button class="btn mini" data-act="pilot">📷 CHOOSE MY PILOT PHOTO</button>${Pilot.isCustom(this) ? '<button class="btn mini ghost" data-act="pilotReset">DEFAULT</button>' : ''}</div>
           <div class="grid2 muted">
             <span>Ship <b>${ship.name}</b>${Weapons.isAdmin() ? ' <b style="color:#ffc233">· ADMIN</b>' : ''}</span><span>Current level <b>${d.currentLevel}</b></span>
             <span>Enemies defeated <b>${fmt(d.stats.kills)}</b></span><span>Highest level <b>${d.unlockedLevel}</b></span>

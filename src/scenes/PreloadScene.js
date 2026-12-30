@@ -1,6 +1,7 @@
 // Generates all artwork (procedural canvas textures) behind a short loading screen.
 import { GAME } from '../gameConfig.js';
 import { createCoreTextures } from '../assets/TextureFactory.js';
+import { Pilot } from '../systems/Pilot.js';
 
 export class PreloadScene extends Phaser.Scene {
   constructor() { super('Preload'); }
@@ -16,12 +17,12 @@ export class PreloadScene extends Phaser.Scene {
       if (started) return;
       started = true;
       // paint the loading text first, then build textures on the next frame
-      this.time.delayedCall(60, () => {
+      Pilot.load(this).then(() => this.time.delayedCall(60, () => {
         createCoreTextures(this);
         const boot = document.getElementById('boot');
         if (boot) boot.remove();
         this.scene.start('MainMenu');
-      });
+      }));
     };
     const img = new Image();
     img.onload = () => { if (!started && !this.textures.exists('commander_face')) this.textures.addImage('commander_face', img); start(); };

@@ -1,6 +1,7 @@
 // Original procedural artwork. Everything is painted once onto canvas textures
 // (gradients, glow, outlines) so the game ships with no external image files.
 // Style: neon vector sci-fi — shaded hulls, dark outlines, glowing accents.
+import { Pilot } from '../systems/Pilot.js';
 import { SHIPS } from '../data/spaceships.js';
 import { ENEMIES } from '../data/enemies.js';
 
@@ -544,10 +545,11 @@ function drawMonster(c, w, h, b) {
 }
 
 /** The commander's portrait (src/assets/commander.jpg) in a glowing gold frame, on every commander's war machine. */
-function drawPortrait(scene, c, x, y, r) {
-  if (!scene.textures.exists('commander_face')) return;
-  const img = scene.textures.get('commander_face').getSourceImage();
-  const side = Math.min(img.width * 0.62, img.height * 0.56), sx = (img.width - side) / 2, sy = img.height * 0.04;   // the face, square
+function drawPortrait(scene, c, x, y, r, face = 'commander_face') {
+  if (!scene.textures.exists(face)) return;
+  const img = scene.textures.get(face).getSourceImage();
+  const own = face !== 'commander_face';                         // the player's own photo is already a square
+  const side = own ? img.width : Math.min(img.width * 0.62, img.height * 0.56), sx = own ? 0 : (img.width - side) / 2, sy = own ? 0 : img.height * 0.04;
   c.save();
   c.shadowColor = '#ffc233'; c.shadowBlur = 22;
   c.fillStyle = '#0a0f22'; c.beginPath(); c.arc(x, y, r + 5, 0, Math.PI * 2); c.fill();
@@ -564,9 +566,10 @@ function drawPortrait(scene, c, x, y, r) {
 
 /** The portrait alone as a round badge texture (used big and upright on the weapon mounted on the ship). null if the photo is missing. */
 export function faceBadge(scene) {
-  if (!scene.textures.exists('commander_face')) return null;
-  make(scene, 'face_badge', 112, 112, (c) => drawPortrait(scene, c, 56, 56, 44));
-  return 'face_badge';
+  const face = Pilot.key(scene), key = 'face_badge_' + Pilot.ver;
+  if (!scene.textures.exists(face)) return null;
+  make(scene, key, 112, 112, (c) => drawPortrait(scene, c, 56, 56, 44, face));
+  return key;
 }
 
 export function bossTexture(scene, boss) {
@@ -847,8 +850,8 @@ function drawWeapon(c, w, h, id, t) {
 
 /** Illustrated gun for a weapon at a given upgrade level (the look changes at LV 4, 7 and 10). */
 export function weaponTexture(scene, id, level = 1) {
-  const tier = weaponTier(level), key = `wpn3_${id}_${tier}`;
-  make(scene, key, 200, 200, (c, w, h) => { drawWeapon(c, w, h, id, tier); drawPortrait(scene, c, 100, 104, 27); });   // the owner's portrait badge on every weapon
+  const tier = weaponTier(level), key = `wpn3_${id}_${tier}_${Pilot.ver}`;
+  make(scene, key, 200, 200, (c, w, h) => { drawWeapon(c, w, h, id, tier); drawPortrait(scene, c, 100, 104, 27, Pilot.key(scene)); });   // the pilot's portrait badge on every weapon
   return key;
 }
 
